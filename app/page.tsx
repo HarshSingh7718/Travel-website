@@ -8,6 +8,7 @@ import DiningSection from "@/components/DiningSection";
 import StaySection from "@/components/StaySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import HotelDetailsSection from "@/components/HotelDetailsSection";
+import AlternativeSanctuariesSection from "@/components/AlternativeSanctuariesSection";
 import LocationsSection from "@/components/LocationsSection";
 import FooterSection from "@/components/FooterSection";
 
@@ -24,6 +25,7 @@ export default function Home() {
         <StaySection />
         <TestimonialsSection />
         <HotelDetailsSection />
+        <AlternativeSanctuariesSection />
         <LocationsSection />
         <FooterSection />
       </main>
