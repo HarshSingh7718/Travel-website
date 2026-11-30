@@ -7,6 +7,9 @@ import SuitesSection from "@/components/SuitesSection";
 import DiningSection from "@/components/DiningSection";
 import StaySection from "@/components/StaySection";
 import TestimonialsSection from "@/components/TestimonialsSection";
+import HotelDetailsSection from "@/components/HotelDetailsSection";
+import LocationsSection from "@/components/LocationsSection";
+import FooterSection from "@/components/FooterSection";
 
 export default function Home() {
   return (
@@ -20,13 +23,9 @@ export default function Home() {
         <DiningSection />
         <StaySection />
         <TestimonialsSection />
-
-        {/* Elegant Footer */}
-        <footer className="bg-[#172a26] text-[#c7d2c9] py-16 px-6 text-center border-t border-white/5">
-          <p className="text-xs tracking-widest uppercase opacity-60">
-            Stayly Luxury Hospitality &copy; 2026 • All Rights Reserved
-          </p>
-        </footer>
+        <HotelDetailsSection />
+        <LocationsSection />
+        <FooterSection />
       </main>
     </LenisProvider>
   );
