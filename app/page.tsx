@@ -1,7 +1,6 @@
 import LenisProvider from "@/components/LenisProvider";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
-import SearchBar from "@/components/SearchBar";
 import EscapeSection from "@/components/EscapeSection";
 import SuitesSection from "@/components/SuitesSection";
 import DiningSection from "@/components/DiningSection";
@@ -18,7 +17,6 @@ export default function Home() {
       <main className="flex flex-col min-h-screen bg-white">
         <Navbar />
         <HeroSection />
-        <SearchBar />
         <EscapeSection />
         <SuitesSection />
         <DiningSection />

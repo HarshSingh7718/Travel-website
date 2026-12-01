@@ -10,23 +10,23 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function EscapeSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const badgeRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const leftImageWrapperRef = useRef<HTMLDivElement>(null);
-  const leftImageRef = useRef<HTMLDivElement>(null);
   const textBlockRef = useRef<HTMLDivElement>(null);
   const rightImageWrapperRef = useRef<HTMLDivElement>(null);
-  const rightImageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Heading Reveal
+      // 1. Badge & Heading Reveal
       gsap.fromTo(
-        headingRef.current,
-        { y: 50, opacity: 0 },
+        [badgeRef.current, headingRef.current],
+        { y: 40, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 1.1,
+          stagger: 0.12,
           ease: "power3.out",
           scrollTrigger: {
             trigger: headingRef.current,
@@ -36,7 +36,7 @@ export default function EscapeSection() {
         }
       );
 
-      // 2. Left Photo Reveal & Parallax
+      // 2. Left Photo Reveal
       gsap.fromTo(
         leftImageWrapperRef.current,
         { y: 40, opacity: 0 },
@@ -52,20 +52,6 @@ export default function EscapeSection() {
           },
         }
       );
-
-      // Parallax effect on left image inner
-      if (leftImageRef.current) {
-        gsap.to(leftImageRef.current, {
-          yPercent: 8,
-          ease: "none",
-          scrollTrigger: {
-            trigger: leftImageWrapperRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1,
-          },
-        });
-      }
 
       // 3. Text and Button Stagger Reveal
       if (textBlockRef.current) {
@@ -87,10 +73,10 @@ export default function EscapeSection() {
         );
       }
 
-      // 4. Right Image Reveal & subtle Parallax
+      // 4. Right Image Reveal
       gsap.fromTo(
         rightImageWrapperRef.current,
-        { y: 60, opacity: 0 },
+        { y: 50, opacity: 0 },
         {
           y: 0,
           opacity: 1,
@@ -103,19 +89,6 @@ export default function EscapeSection() {
           },
         }
       );
-
-      if (rightImageRef.current) {
-        gsap.to(rightImageRef.current, {
-          yPercent: -10,
-          ease: "none",
-          scrollTrigger: {
-            trigger: rightImageWrapperRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
-      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -123,10 +96,24 @@ export default function EscapeSection() {
 
   return (
     <section
+      id="about"
       ref={sectionRef}
       className="relative w-full bg-white text-[#111111] py-20 sm:py-24 lg:py-32 overflow-hidden"
     >
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12">
+        {/* Curated Escapes Pill Badge */}
+        <div ref={badgeRef} className="mb-4 sm:mb-5">
+          <span
+            className="inline-flex items-center px-4.5 py-1.5 rounded-full text-xs sm:text-[12.5px] font-bold tracking-[0.16em] uppercase select-none shadow-sm"
+            style={{
+              backgroundColor: "#c6a15c",
+              color: "#201400",
+            }}
+          >
+            ABOUT US
+          </span>
+        </div>
+
         {/* Main Section Heading */}
         <h2
           ref={headingRef}
@@ -139,24 +126,19 @@ export default function EscapeSection() {
 
         {/* Content Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-stretch">
-          {/* Left Column: Big Hotel Lounge Image */}
+          {/* Left Column: Big Hotel Lounge Image (100% Flush, Zero White Space) */}
           <div
             ref={leftImageWrapperRef}
-            className="lg:col-span-7 overflow-hidden bg-neutral-100 group relative"
+            className="lg:col-span-7 relative w-full aspect-[1470/1070] overflow-hidden group shadow-sm"
           >
-            <div
-              ref={leftImageRef}
-              className="relative w-full aspect-[556/418] transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-            >
-              <Image
-                src="/images/escape-lounge.jpg"
-                alt="Luxurious hotel lobby and lounge in Riyadh with illuminated circular dome ceiling and elegant armchairs"
-                fill
-                sizes="(max-width: 1024px) 100vw, 58vw"
-                priority
-                className="object-cover object-center"
-              />
-            </div>
+            <Image
+              src="/images/tables.png"
+              alt="Luxurious hotel lobby and lounge in Riyadh with illuminated circular dome ceiling and elegant armchairs"
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              priority
+              className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
           </div>
 
           {/* Right Column: Information, Button & Bottom-Right Photo */}
@@ -164,15 +146,13 @@ export default function EscapeSection() {
             {/* Top Description & CTA */}
             <div
               ref={textBlockRef}
-              className="pt-1 lg:pt-8 max-w-[380px]"
+              className="pt-1 lg:pt-8 max-w-[440px]"
             >
               <p
-                className="text-[12.5px] sm:text-[13.5px] text-neutral-600 leading-[1.65] font-normal tracking-[0.01em] mb-7 font-sans"
+                className="text-[15px] sm:text-[16.5px] text-neutral-700 leading-[1.7] font-normal tracking-[0.01em] mb-8 font-sans"
                 style={{ fontFamily: "var(--font-geist-sans)" }}
               >
-                TheLorax, Saudi Arab offers a luxurious escape with elegant suites,
-                a world-class spa, stunning pool, and exceptional dining in a serene,
-                majestic setting.
+                Enjoy a relaxing stay at AB’s Abode – A Boutique Hotel in the heart of Mussoorie, offering cozy rooms, beautiful valley views, and warm hospitality for a perfect getaway.
               </p>
 
               <Link
@@ -186,24 +166,19 @@ export default function EscapeSection() {
               </Link>
             </div>
 
-            {/* Bottom-Right Small Reception Photo */}
+            {/* Bottom-Right Small Reception Photo (100% Flush, Zero White Space) */}
             <div className="flex justify-end mt-12 lg:mt-8">
               <div
                 ref={rightImageWrapperRef}
-                className="w-[180px] sm:w-[210px] md:w-[240px] aspect-[160/121] overflow-hidden bg-neutral-100 relative shadow-sm group"
+                className="w-[180px] sm:w-[210px] md:w-[240px] aspect-[1466/1073] relative overflow-hidden shadow-sm group"
               >
-                <div
-                  ref={rightImageRef}
-                  className="relative w-full h-full transition-transform duration-500 ease-out group-hover:scale-105"
-                >
-                  <Image
-                    src="/images/escape-reception.jpg"
-                    alt="Concierge and guest check-in at luxurious hotel reception in Riyadh"
-                    fill
-                    sizes="(max-width: 768px) 180px, 240px"
-                    className="object-cover object-center"
-                  />
-                </div>
+                <Image
+                  src="/images/reception.png"
+                  alt="Concierge and guest check-in at luxurious hotel reception in Riyadh"
+                  fill
+                  sizes="(max-width: 768px) 180px, 240px"
+                  className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                />
               </div>
             </div>
           </div>

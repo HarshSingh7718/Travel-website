@@ -131,6 +131,7 @@ export default function TestimonialsSection() {
 
   return (
     <section
+      id="testimonials"
       ref={sectionRef}
       className="relative w-full py-24 sm:py-28 lg:py-36 overflow-hidden"
       style={{ backgroundColor: "#f7f6f1" }}

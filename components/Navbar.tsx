@@ -1,15 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Rooms", href: "/rooms" },
-  { label: "Room Detail", href: "/room-detail" },
-  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
+  { label: "Testimonials", href: "#testimonials" },
+  { label: "Services", href: "/services" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -63,37 +64,34 @@ export default function Navbar() {
       className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-10 h-[60px]"
       style={{ backgroundColor: "#1c3a2a" }}
     >
-      {/* Logo */}
-      <div ref={logoRef} className="flex items-center gap-2 flex-shrink-0">
-        {/* House Icon SVG */}
-        <svg
-          width="38"
-          height="38"
-          viewBox="0 0 38 38"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="flex-shrink-0"
-        >
-          <rect width="38" height="38" rx="6" fill="#2a7a5a" opacity="0.3" />
-          <path
-            d="M19 8L7 18H10V30H16V23H22V30H28V18H31L19 8Z"
-            fill="#ffffff"
-            stroke="#ffffff"
-            strokeWidth="0.5"
-          />
-          <rect x="16" y="14" width="6" height="5" rx="1" fill="#1c3a2a" />
-        </svg>
-        <div className="flex flex-col leading-none">
-          <span
-            className="text-white font-bold text-lg tracking-widest uppercase"
-            style={{ fontFamily: "var(--font-geist-sans)", letterSpacing: "0.15em" }}
-          >
-            STAYLY
-          </span>
-          <span className="text-white/60 text-[9px] tracking-wide">
-            Your Home for Every Stay
-          </span>
-        </div>
+      {/* Brand Logo & Name */}
+      <div ref={logoRef} className="flex items-center flex-shrink-0">
+        <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
+          <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 transition-transform duration-300 group-hover:scale-105 shadow-sm">
+            <Image
+              src="/images/nav-logo.png"
+              alt="AB's Abode Logo"
+              fill
+              priority
+              className="object-contain"
+              sizes="40px"
+            />
+          </div>
+          <div className="flex flex-col leading-none">
+            <span
+              className="text-white font-serif font-medium text-base sm:text-lg tracking-wide group-hover:text-[#c9a84c] transition-colors"
+              style={{ fontFamily: "var(--font-playfair)" }}
+            >
+              AB&apos;s Abode
+            </span>
+            <span
+              className="text-[#c9a84c] text-[8.5px] sm:text-[9px] font-semibold tracking-[0.18em] uppercase mt-0.5"
+              style={{ fontFamily: "var(--font-geist-sans)" }}
+            >
+              A Boutique Hotel
+            </span>
+          </div>
+        </Link>
       </div>
 
       {/* Nav Links */}
@@ -105,10 +103,10 @@ export default function Navbar() {
           <li key={link.label}>
             <Link
               href={link.href}
-              className={`text-white text-sm font-medium tracking-wide transition-opacity hover:opacity-100 ${
+              className={`text-white text-sm font-medium tracking-wide transition-all hover:opacity-100 ${
                 link.label === "Home"
-                  ? "opacity-100 border-b-2 border-white pb-0.5"
-                  : "opacity-70"
+                  ? "opacity-100 border-b-2 border-[#c9a84c] pb-0.5"
+                  : "opacity-70 hover:text-[#c9a84c]"
               }`}
             >
               {link.label}

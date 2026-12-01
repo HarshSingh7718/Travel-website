@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -67,35 +68,27 @@ export default function FooterSection() {
           >
             {/* Logo */}
             <div className="flex items-center gap-3 mb-6 select-none">
-              <svg
-                width="42"
-                height="42"
-                viewBox="0 0 38 38"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                className="flex-shrink-0"
-              >
-                <rect width="38" height="38" rx="6" fill="#2a7a5a" opacity="0.3" />
-                <path
-                  d="M19 8L7 18H10V30H16V23H22V30H28V18H31L19 8Z"
-                  fill="#ffffff"
-                  stroke="#ffffff"
-                  strokeWidth="0.5"
+              <div className="relative w-11 h-11 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
+                <Image
+                  src="/images/nav-logo.png"
+                  alt="AB's Abode Logo"
+                  fill
+                  sizes="44px"
+                  className="object-contain"
                 />
-                <rect x="16" y="14" width="6" height="5" rx="1" fill="#173d37" />
-              </svg>
+              </div>
               <div className="flex flex-col leading-none">
                 <span
-                  className="text-white font-bold text-lg sm:text-xl tracking-widest uppercase"
-                  style={{
-                    fontFamily: "var(--font-geist-sans)",
-                    letterSpacing: "0.15em",
-                  }}
+                  className="text-white font-serif font-semibold text-xl tracking-wide"
+                  style={{ fontFamily: "var(--font-playfair)" }}
                 >
-                  STAYLY
+                  AB&apos;s Abode
                 </span>
-                <span className="text-white/60 text-[9.5px] tracking-wide mt-0.5">
-                  Your Home for Every Stay
+                <span
+                  className="text-[#c9a84c] text-[9px] font-semibold tracking-[0.2em] uppercase mt-1"
+                  style={{ fontFamily: "var(--font-geist-sans)" }}
+                >
+                  A Boutique Hotel
                 </span>
               </div>
             </div>

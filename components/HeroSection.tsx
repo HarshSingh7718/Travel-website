@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Button } from "@/components/ui/button";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -20,9 +20,9 @@ export default function HeroSection() {
   useEffect(() => {
     const ctx = gsap.context(() => {
       // Entrance timeline
-      const tl = gsap.timeline({ delay: 0.5 });
+      const tl = gsap.timeline({ delay: 0.3 });
 
-      // Background Ken Burns effect on entrance
+      // Background entrance
       tl.fromTo(
         bgRef.current,
         { scale: 1.1, opacity: 0 },
@@ -66,27 +66,14 @@ export default function HeroSection() {
           "-=0.3"
         );
 
-      // Parallax on scroll — background moves slower than content
+      // Parallax on scroll — background moves gently with scroll
       gsap.to(bgRef.current, {
-        yPercent: 25,
+        yPercent: 15,
         ease: "none",
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top top",
           end: "bottom top",
-          scrub: true,
-        },
-      });
-
-      // Fade out content on scroll
-      gsap.to([headingRef.current, subTextRef.current, ctaRef.current, badgeRef.current], {
-        yPercent: -20,
-        opacity: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "20% top",
-          end: "60% top",
           scrub: true,
         },
       });
@@ -98,7 +85,7 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen min-h-[600px] flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full h-screen min-h-[620px] flex flex-col items-center justify-center overflow-hidden"
     >
       {/* Background Image */}
       <div
@@ -116,66 +103,70 @@ export default function HeroSection() {
         />
       </div>
 
-      {/* Dark Overlay — gradient from dark-green at top + general dark */}
+      {/* Dark Overlay — high-end cinema gradient */}
       <div
         ref={overlayRef}
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(10,25,15,0.72) 0%, rgba(10,20,12,0.55) 50%, rgba(5,15,8,0.70) 100%)",
+            "linear-gradient(to bottom, rgba(12,28,18,0.72) 0%, rgba(10,22,14,0.55) 50%, rgba(6,16,10,0.72) 100%)",
         }}
       />
 
-      {/* Content */}
+      {/* Hero Content */}
       <div className="relative z-10 flex flex-col items-center text-center px-4 max-w-4xl mx-auto w-full">
-        {/* Badge */}
+        {/* Solid Gold Pill Badge */}
         <div
           ref={badgeRef}
-          className="mb-5 inline-flex items-center px-4 py-1.5 rounded-full text-[11px] font-semibold tracking-[0.18em] uppercase"
+          className="mb-6 inline-flex items-center px-4 py-1.5 rounded-full text-[10px] sm:text-[10.5px] font-bold tracking-[0.16em] uppercase select-none shadow-sm"
           style={{
-            backgroundColor: "rgba(201,168,76,0.18)",
-            border: "1px solid #c9a84c",
-            color: "#c9a84c",
+            backgroundColor: "#cba05c",
+            color: "#2b1900",
           }}
         >
           Boutique Curations • Volume XXIV
         </div>
 
-        {/* Main Heading */}
+        {/* Upright Serif Headline */}
         <h1
           ref={headingRef}
-          className="text-white text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] leading-tight font-bold mb-5"
-          style={{ fontFamily: "var(--font-playfair)", fontStyle: "italic" }}
+          className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-[58px] xl:text-[64px] leading-[1.12] font-serif font-normal tracking-[-0.015em] mb-5 select-none max-w-4xl"
+          style={{ fontFamily: "var(--font-playfair)" }}
         >
-          Stay somewhere worth remembering.
+          Stay in Luxury with Stunning Valley Views at AB&apos;s Abode, Mussoorie
         </h1>
 
-        {/* Sub Text */}
+        {/* Subtitle Description */}
         <p
           ref={subTextRef}
-          className="text-white/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-xl mb-8 font-normal"
+          className="text-white/90 text-sm sm:text-base lg:text-[17px] leading-[1.65] max-w-2xl mb-9 font-normal select-none"
           style={{ fontFamily: "var(--font-geist-sans)" }}
         >
-          Discover stays that match your destination, budget, and travel
-          style—with clear prices and everything you need to book confidently.
+          Welcome to your perfect hill escape where comfort meets elegance in the heart of Mussoorie.
         </p>
 
-        {/* CTA Buttons */}
-        <div ref={ctaRef} className="flex flex-wrap items-center justify-center gap-4">
-          <Button
-            size="lg"
-            className="px-8 py-3 text-sm font-semibold tracking-wide rounded-sm text-white border-0 h-12"
-            style={{ backgroundColor: "#2a7a5a" }}
+        {/* Action Buttons */}
+        <div
+          ref={ctaRef}
+          className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4"
+        >
+          {/* Left Teal Filled Button */}
+          <Link
+            href="/stays"
+            className="inline-flex items-center justify-center px-7 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-[13px] font-semibold tracking-wide rounded-[6px] text-white transition-all duration-300 hover:brightness-110 shadow-sm"
+            style={{ backgroundColor: "#42655e" }}
           >
             Find Your Stay
-          </Button>
-          <Button
-            size="lg"
-            variant="outline"
-            className="px-8 py-3 text-sm font-semibold tracking-wide rounded-sm bg-transparent text-white border-white hover:bg-white/10 hover:text-white h-12"
+          </Link>
+
+          {/* Right Solid Off-White Button */}
+          <Link
+            href="/destinations"
+            className="inline-flex items-center justify-center px-7 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-[13px] font-semibold tracking-wide rounded-[6px] text-[#1a1a1a] transition-all duration-300 hover:bg-white shadow-sm"
+            style={{ backgroundColor: "#f7f6f1" }}
           >
             Explore Destinations
-          </Button>
+          </Link>
         </div>
       </div>
     </section>
