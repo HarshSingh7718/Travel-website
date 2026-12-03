@@ -121,7 +121,7 @@ export default function EscapeSection() {
           style={{ fontFamily: "var(--font-playfair)" }}
         >
           Escape to our luxurious hotel
-          <br className="hidden sm:inline" /> in Riyadh, Saudi Arabia.
+          <br className="hidden sm:inline" /> in Mussoorie, Dehradun.
         </h2>
 
         {/* Content Layout */}
