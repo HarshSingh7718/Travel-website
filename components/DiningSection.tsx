@@ -114,20 +114,6 @@ export default function DiningSection() {
           { y: 0, opacity: 1, scale: 1, duration: 1.2, ease: "power3.out" },
           "-=0.8"
         );
-
-      // Subtle parallax on image
-      if (imageInnerRef.current) {
-        gsap.to(imageInnerRef.current, {
-          yPercent: 6,
-          ease: "none",
-          scrollTrigger: {
-            trigger: imageWrapperRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
-      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -156,13 +142,13 @@ export default function DiningSection() {
 
       gsap.to(imageInnerRef.current, {
         opacity: 0.3,
-        scale: 0.98,
+        scale: 1.02,
         duration: 0.25,
         ease: "power2.in",
         onComplete: () => {
           gsap.fromTo(
             imageInnerRef.current,
-            { opacity: 0.3, scale: 1.03 },
+            { opacity: 0.3, scale: 1.05 },
             { opacity: 1, scale: 1, duration: 0.6, ease: "power3.out" }
           );
         },
@@ -178,22 +164,21 @@ export default function DiningSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full py-24 sm:py-28 lg:py-36 overflow-hidden"
-      style={{ backgroundColor: "#efe6e7" }}
+      className="relative w-full bg-white py-24 sm:py-28 lg:py-36 overflow-hidden"
     >
       <div className="max-w-[1260px] mx-auto px-6 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 xl:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 xl:gap-16 items-start lg:items-end">
           {/* Left Column: Heading, Subtext, Button, Slider Navigation */}
-          <div className="lg:col-span-5 flex flex-col justify-between self-stretch">
+          <div className="lg:col-span-5 flex flex-col justify-between lg:self-stretch">
             {/* Top / Middle content */}
             <div>
-              {/* Burgundy High-Contrast Serif Headline */}
+              {/* High-Contrast Black Serif Headline */}
               <h2
                 ref={headingRef}
                 className="text-4xl sm:text-5xl md:text-6xl lg:text-[62px] xl:text-[68px] font-serif font-normal leading-[1.05] tracking-[-0.025em] mb-7 sm:mb-8 select-none"
                 style={{
                   fontFamily: "var(--font-playfair)",
-                  color: "#6d2236",
+                  color: "#111111",
                 }}
               >
                 {slide.titleLines.map((line, idx) => (
@@ -206,7 +191,7 @@ export default function DiningSection() {
               {/* Subtitle description */}
               <p
                 ref={descRef}
-                className="text-[12.5px] sm:text-[13.5px] text-[#55474a] leading-[1.65] font-normal tracking-[0.01em] max-w-[320px] mb-8 font-sans"
+                className="text-[12.5px] sm:text-[13.5px] text-neutral-600 leading-[1.65] font-normal tracking-[0.01em] max-w-[320px] mb-8 font-sans"
                 style={{ fontFamily: "var(--font-geist-sans)" }}
               >
                 {slide.description}
@@ -229,19 +214,19 @@ export default function DiningSection() {
             {/* Slider Navigation controls: "1/6", progress line, "Next >" */}
             <div
               ref={sliderNavRef}
-              className="mt-14 sm:mt-16 lg:mt-24 pt-4 flex items-center gap-4 sm:gap-6 select-none"
+              className="mt-12 sm:mt-14 lg:mt-20 flex items-center gap-4 sm:gap-6 select-none leading-none"
             >
               {/* Slide Counter */}
               <span
                 className="text-xs sm:text-sm font-medium tracking-wide"
-                style={{ color: "#6d2236" }}
+                style={{ color: "#111111" }}
               >
                 {currentSlide + 1}/{totalSlides}
               </span>
 
               {/* Progress Track */}
               <div
-                className="relative w-28 sm:w-36 md:w-44 h-[2px] bg-[#d9cbce] overflow-hidden cursor-pointer"
+                className="relative w-28 sm:w-36 md:w-44 h-[2px] bg-neutral-200 overflow-hidden cursor-pointer"
                 onClick={handleNext}
                 title="Click for next slide"
               >
@@ -250,7 +235,7 @@ export default function DiningSection() {
                   className="absolute left-0 top-0 h-full transition-all duration-500 ease-out"
                   style={{
                     width: `${progressPercent}%`,
-                    backgroundColor: "#6d2236",
+                    backgroundColor: "#111111",
                   }}
                 />
               </div>
@@ -258,7 +243,7 @@ export default function DiningSection() {
               {/* Next Button */}
               <button
                 onClick={handleNext}
-                className="text-xs sm:text-sm font-medium text-[#5a474c] hover:text-[#6d2236] transition-colors flex items-center gap-1.5 group cursor-pointer"
+                className="text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#111111] transition-colors flex items-center gap-1.5 group cursor-pointer"
                 aria-label="Next slide"
               >
                 <span>Next</span>
@@ -270,10 +255,10 @@ export default function DiningSection() {
           </div>
 
           {/* Right Column: Grand Dining Room Photo */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 lg:self-end">
             <div
               ref={imageWrapperRef}
-              className="relative w-full aspect-[498/304] overflow-hidden bg-neutral-200/50 shadow-md group cursor-pointer"
+              className="relative w-full aspect-[498/304] overflow-hidden shadow-md group cursor-pointer"
               onClick={handleNext}
               title="Click to view next dining scene"
             >

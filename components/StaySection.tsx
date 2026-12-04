@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function StaySection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const titleRef = useRef<HTMLHeadingElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
   const card1Ref = useRef<HTMLDivElement>(null);
   const card2Ref = useRef<HTMLDivElement>(null);
   const imageWrapperRef = useRef<HTMLDivElement>(null);
@@ -19,24 +19,25 @@ export default function StaySection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      // 1. Title Entrance
+      // 1. Header Badge & Title Entrance
       gsap.fromTo(
-        titleRef.current,
+        headerRef.current?.children ?? [],
         { y: 35, opacity: 0 },
         {
           y: 0,
           opacity: 1,
           duration: 1,
+          stagger: 0.14,
           ease: "power3.out",
           scrollTrigger: {
-            trigger: titleRef.current,
+            trigger: headerRef.current,
             start: "top 88%",
             toggleActions: "play none none none",
           },
         }
       );
 
-      // 2. Center Image Reveal & Parallax
+      // 2. Center Image Reveal
       gsap.fromTo(
         imageWrapperRef.current,
         { y: 50, opacity: 0, scale: 0.97 },
@@ -53,19 +54,6 @@ export default function StaySection() {
           },
         }
       );
-
-      if (imageInnerRef.current) {
-        gsap.to(imageInnerRef.current, {
-          yPercent: 7,
-          ease: "none",
-          scrollTrigger: {
-            trigger: imageWrapperRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
-      }
 
       // 3. Staggered Cards Reveal
       const cards = [
@@ -102,25 +90,39 @@ export default function StaySection() {
       style={{ backgroundColor: "#f7f6f1" }}
     >
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12">
-        {/* Title */}
-        <div className="text-center mb-12 sm:mb-16 lg:mb-20">
+        {/* Badge & Heading */}
+        <div ref={headerRef} className="text-center mb-12 sm:mb-16 lg:mb-20">
+          <div className="mb-5 sm:mb-6">
+            <span
+              className="inline-flex items-center px-6 py-1.5 rounded-full text-[10.5px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase select-none"
+              style={{
+                backgroundColor: "#c6a15c",
+                color: "#1a1408",
+                fontFamily: "var(--font-geist-sans)",
+              }}
+            >
+              THE STAYLY PHILOSOPHY
+            </span>
+          </div>
+
           <h2
-            ref={titleRef}
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-serif font-normal tracking-[0.02em] text-[#141414] select-none"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="text-3xl sm:text-4xl md:text-[46px] lg:text-[52px] font-normal tracking-[0.045em] leading-[1.24] text-[#1a1f1c] uppercase select-none"
+            style={{ fontFamily: "var(--font-cinzel), var(--font-playfair), serif" }}
           >
-            STAY.
+            <span className="block">A BETTER WAY TO</span>
+            <span className="block">CHOOSE WHERE YOU</span>
+            <span className="block">STAY.</span>
           </h2>
         </div>
 
         {/* 3-Column Layout: Left Cards | Center Photo | Right Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px_1fr] xl:grid-cols-[1fr_390px_1fr] gap-6 lg:gap-8 xl:gap-10 items-stretch">
           {/* Left Column (2 Cards) */}
-          <div className="lg:col-span-3 flex flex-col justify-between gap-6 sm:gap-8">
+          <div className="flex flex-col justify-between gap-6 sm:gap-7">
             {/* Card 1: Clear Pricing (White Background) */}
             <div
               ref={card1Ref}
-              className="bg-white p-7 sm:p-8 flex flex-col items-center text-center shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-md group flex-1 justify-center"
+              className="bg-white p-6 sm:p-7 flex flex-col items-center text-center shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-md group flex-1 justify-center"
             >
               {/* Gold Coin / Dollar Icon */}
               <div className="mb-5 flex items-center justify-center text-[#c49c57] transition-transform duration-300 group-hover:scale-110">
@@ -176,7 +178,7 @@ export default function StaySection() {
             {/* Card 2: Trusted Stays (Outlined / Light Tint) */}
             <div
               ref={card2Ref}
-              className="border border-[#ded6c9] bg-transparent p-7 sm:p-8 flex flex-col items-center text-center transition-all duration-300 hover:bg-white/50 group flex-1 justify-center"
+              className="border border-[#ded6c9] bg-transparent p-6 sm:p-7 flex flex-col items-center text-center transition-all duration-300 hover:bg-white/50 group flex-1 justify-center"
             >
               {/* Gold Shield with Checkmark Icon */}
               <div className="mb-5 flex items-center justify-center text-[#c49c57] transition-transform duration-300 group-hover:scale-110">
@@ -230,10 +232,10 @@ export default function StaySection() {
           </div>
 
           {/* Center Column: High-Rise Hotel Tower Photo ("CROWN") */}
-          <div className="lg:col-span-6 flex items-center justify-center">
+          <div className="flex items-stretch justify-center">
             <div
               ref={imageWrapperRef}
-              className="relative w-full aspect-[332/400] overflow-hidden bg-neutral-200 shadow-md group"
+              className="relative w-full max-w-[340px] sm:max-w-[375px] lg:max-w-none h-[410px] sm:h-[450px] lg:h-full lg:min-h-[530px] overflow-hidden shadow-md group"
             >
               <div
                 ref={imageInnerRef}
@@ -243,7 +245,7 @@ export default function StaySection() {
                   src="/images/stay-crown-tower.jpg"
                   alt="Crown luxury hotel tower with evening illuminated facade, palm trees, and swimming pool"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 1024px) 100vw, 390px"
                   priority
                   className="object-cover object-center"
                 />
@@ -252,11 +254,11 @@ export default function StaySection() {
           </div>
 
           {/* Right Column (2 Cards) */}
-          <div className="lg:col-span-3 flex flex-col justify-between gap-6 sm:gap-8">
+          <div className="flex flex-col justify-between gap-6 sm:gap-7">
             {/* Card 3: Flexible Booking (Outlined / Light Tint) */}
             <div
               ref={card3Ref}
-              className="border border-[#ded6c9] bg-transparent p-7 sm:p-8 flex flex-col items-center text-center transition-all duration-300 hover:bg-white/50 group flex-1 justify-center"
+              className="border border-[#ded6c9] bg-transparent p-6 sm:p-7 flex flex-col items-center text-center transition-all duration-300 hover:bg-white/50 group flex-1 justify-center"
             >
               {/* Gold Filter / Sliders Icon */}
               <div className="mb-5 flex items-center justify-center text-[#c49c57] transition-transform duration-300 group-hover:scale-110">
@@ -320,7 +322,7 @@ export default function StaySection() {
             {/* Card 4: Made for Your Trip (White Background) */}
             <div
               ref={card4Ref}
-              className="bg-white p-7 sm:p-8 flex flex-col items-center text-center shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-md group flex-1 justify-center"
+              className="bg-white p-6 sm:p-7 flex flex-col items-center text-center shadow-[0_2px_12px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-md group flex-1 justify-center"
             >
               {/* Gold Glowing Lightbulb Icon */}
               <div className="mb-5 flex items-center justify-center text-[#c49c57] transition-transform duration-300 group-hover:scale-110">
