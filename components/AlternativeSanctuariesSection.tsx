@@ -10,62 +10,53 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface BoutiqueHotel {
   id: string;
-  badge: string;
-  price: string;
   title: string;
-  location: string;
-  beds: string;
-  cancellation: string;
-  rating: number;
-  reviews: number;
   image: string;
 }
 
 const BOUTIQUE_HOTELS: BoutiqueHotel[] = [
   {
-    id: "grand-house",
-    badge: "BREAKFAST INCLUDED",
-    price: "₹12,500/ night",
-    title: "The Grand House",
-    location: "Istanbul, Türkiye",
-    beds: "8 Beds",
-    cancellation: "Free cancellation",
-    rating: 4.8,
-    reviews: 326,
-    image: "/images/hotel-grand-house.jpg",
+    id: "natures-lap-experience",
+    title: "Nature's Lap Hotel Experience",
+    image: "/images/service-1.jpg",
   },
   {
-    id: "villa-alandalus",
-    badge: "PRIVATE POOL & SPA",
-    price: "₹24,800/ night",
-    title: "Villa Al-Andalus",
-    location: "Dubai, UAE",
-    beds: "8 Beds",
-    cancellation: "Free cancellation",
-    rating: 4.9,
-    reviews: 412,
-    image: "/images/hotel-villa-alandalus.jpg",
+    id: "hygienic-food-rooms",
+    title: "Hygienic Food and Rooms",
+    image: "/images/service-2.jpg",
   },
   {
-    id: "marais-pantheon",
-    badge: "HISTORIC COURTYARD",
-    price: "₹18,200/ night",
-    title: "Hôtel Marais Panthéon",
-    location: "Paris, France",
-    beds: "8 Beds",
-    cancellation: "Free cancellation",
-    rating: 4.9,
-    reviews: 280,
-    image: "/images/hotel-marais-pantheon.jpg",
+    id: "corporate-conference-facilities",
+    title: "Corporate and Conference Facilities",
+    image: "/images/service-3.jpg",
+  },
+  {
+    id: "concierge-hospitality",
+    title: "24/7 Concierge & Warm Hospitality",
+    image: "/images/reception.png",
+  },
+  {
+    id: "curated-dining",
+    title: "Signature Multi-Cuisine Dining",
+    image: "/images/dining-main.jpg",
+  },
+  {
+    id: "valley-lounge",
+    title: "Scenic Valley Lounges & Terraces",
+    image: "/images/tables.png",
   },
 ];
 
 export default function AlternativeSanctuariesSection() {
-  const [favorites, setFavorites] = useState<Record<string, boolean>>({});
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const totalSlides = BOUTIQUE_HOTELS.length;
 
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const cardsRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const isFirstRenderRef = useRef(true);
+  const isAnimatingRef = useRef(false);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -109,19 +100,87 @@ export default function AlternativeSanctuariesSection() {
           }
         );
       }
+
+      // 3. Bottom carousel control entrance
+      if (navRef.current) {
+        gsap.fromTo(
+          navRef.current,
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: navRef.current,
+              start: "top 92%",
+              toggleActions: "play none none none",
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  const toggleFavorite = (id: string, e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setFavorites((prev) => ({ ...prev, [id]: !prev[id] }));
+  useEffect(() => {
+    if (isFirstRenderRef.current) {
+      isFirstRenderRef.current = false;
+      return;
+    }
+
+    const cards = cardsRef.current?.querySelectorAll(".hotel-card");
+    if (cards && cards.length > 0) {
+      gsap.fromTo(
+        cards,
+        { opacity: 0, x: 28 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.45,
+          stagger: 0.06,
+          ease: "power3.out",
+          onComplete: () => {
+            isAnimatingRef.current = false;
+          },
+        }
+      );
+    } else {
+      isAnimatingRef.current = false;
+    }
+  }, [currentSlide]);
+
+  const handleNext = () => {
+    if (isAnimatingRef.current) return;
+    const nextIdx = (currentSlide + 1) % totalSlides;
+    const cards = cardsRef.current?.querySelectorAll(".hotel-card");
+
+    if (cards && cards.length > 0) {
+      isAnimatingRef.current = true;
+      gsap.to(cards, {
+        opacity: 0,
+        x: -24,
+        duration: 0.22,
+        stagger: 0.04,
+        ease: "power2.in",
+        onComplete: () => {
+          setCurrentSlide(nextIdx);
+        },
+      });
+    } else {
+      setCurrentSlide(nextIdx);
+    }
   };
+
+  const visibleHotels = [0, 1, 2].map(
+    (offset) => BOUTIQUE_HOTELS[(currentSlide + offset) % totalSlides]
+  );
+  const progressPercent = ((currentSlide + 1) / totalSlides) * 100;
 
   return (
     <section
+      id="services"
       ref={sectionRef}
       className="relative w-full py-24 sm:py-28 lg:py-36 overflow-hidden"
       style={{ backgroundColor: "#f7f6f1" }}
@@ -132,13 +191,14 @@ export default function AlternativeSanctuariesSection() {
           {/* Badge */}
           <div className="inline-block mb-4">
             <span
-              className="text-[10px] sm:text-[10.5px] font-semibold tracking-[0.14em] uppercase px-4 py-1.5 rounded-full select-none"
+              className="inline-flex items-center px-6 py-1.5 rounded-full text-[10.5px] sm:text-[11px] font-semibold tracking-[0.18em] uppercase select-none"
               style={{
-                backgroundColor: "#b6a788",
-                color: "#161616",
+                backgroundColor: "#c6a15c",
+                color: "#1a1408",
+                fontFamily: "var(--font-geist-sans)",
               }}
             >
-              ALTERNATIVE SANCTUARIES
+              SERVICES
             </span>
           </div>
 
@@ -159,18 +219,18 @@ export default function AlternativeSanctuariesSection() {
           </p>
         </div>
 
-        {/* 3 Boutique Hotel Cards Grid */}
+        {/* 3 Service Cards Grid */}
         <div
           ref={cardsRef}
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch"
         >
-          {BOUTIQUE_HOTELS.map((hotel) => (
+          {visibleHotels.map((hotel) => (
             <div
               key={hotel.id}
               className="hotel-card bg-white rounded-[22px] sm:rounded-[26px] p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-500 group"
             >
-              {/* Image Container with Badges */}
-              <div className="relative w-full aspect-[292/218] rounded-[18px] sm:rounded-[22px] overflow-hidden bg-neutral-100 mb-4 select-none">
+              {/* Image Container */}
+              <div className="relative w-full aspect-[292/218] rounded-[18px] sm:rounded-[22px] overflow-hidden mb-4 select-none">
                 <Image
                   src={hotel.image}
                   alt={hotel.title}
@@ -179,119 +239,77 @@ export default function AlternativeSanctuariesSection() {
                   priority
                   className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-
-                {/* Top Left Feature Badge */}
-                <div className="absolute top-3.5 left-3.5 z-10">
-                  <span className="text-[9.5px] sm:text-[10px] font-semibold tracking-[0.08em] uppercase px-3 py-1 rounded-full bg-[#f5ede3]/90 text-[#1a1a1a] backdrop-blur-md shadow-sm">
-                    {hotel.badge}
-                  </span>
-                </div>
-
-                {/* Top Right Heart Wishlist Button */}
-                <button
-                  onClick={(e) => toggleFavorite(hotel.id, e)}
-                  className="absolute top-3.5 right-3.5 z-10 w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#f5ede3]/80 backdrop-blur-md flex items-center justify-center transition-all duration-200 hover:scale-110 shadow-sm cursor-pointer"
-                  aria-label="Save to wishlist"
-                >
-                  <svg
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill={favorites[hotel.id] ? "#e53e3e" : "none"}
-                    stroke={favorites[hotel.id] ? "#e53e3e" : "#8c7456"}
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                  </svg>
-                </button>
-
-                {/* Bottom Left Price Pill */}
-                <div className="absolute bottom-3.5 left-3.5 z-10">
-                  <span className="text-[11px] sm:text-xs font-medium px-3.5 py-1 rounded-full bg-[#c49c57] text-white shadow-sm">
-                    {hotel.price}
-                  </span>
-                </div>
               </div>
 
               {/* Card Body Content */}
-              <div className="px-1.5 pb-1 flex flex-col flex-1 justify-between">
-                <div>
-                  {/* Title & Arrow Button */}
-                  <div className="flex items-center justify-between gap-3 mb-1.5">
-                    <h3
-                      className="text-lg sm:text-[19px] font-serif font-normal text-[#141414] leading-snug group-hover:text-[#c49c57] transition-colors"
-                      style={{ fontFamily: "var(--font-playfair)" }}
-                    >
-                      {hotel.title}
-                    </h3>
+              <div className="px-1.5 pb-1">
+                {/* Title & Arrow Button */}
+                <div className="flex items-center justify-between gap-3 min-h-[48px]">
+                  <h3
+                    className="text-[17px] sm:text-[18px] font-serif font-normal text-[#141414] leading-snug group-hover:text-[#c49c57] transition-colors"
+                    style={{ fontFamily: "var(--font-playfair)" }}
+                  >
+                    {hotel.title}
+                  </h3>
 
-                    <Link
-                      href={`/stays/${hotel.id}`}
-                      className="w-8 h-8 rounded-full border border-[#ded6c9] flex items-center justify-center text-[#141414] group-hover:bg-[#141414] group-hover:text-white transition-all duration-300 flex-shrink-0"
-                      aria-label={`View ${hotel.title}`}
-                    >
-                      <svg
-                        width="13"
-                        height="13"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <line x1="7" y1="17" x2="17" y2="7" />
-                        <polyline points="7 7 17 7 17 17" />
-                      </svg>
-                    </Link>
-                  </div>
-
-                  {/* Location with Pin Icon */}
-                  <div className="flex items-center gap-1.5 mb-4 text-[#736f69]">
+                  <Link
+                    href={`/stays/${hotel.id}`}
+                    className="w-8 h-8 rounded-full border border-[#ded6c9] flex items-center justify-center text-[#141414] group-hover:bg-[#141414] group-hover:text-white transition-all duration-300 flex-shrink-0"
+                    aria-label={`View ${hotel.title}`}
+                  >
                     <svg
-                      width="12"
-                      height="12"
+                      width="13"
+                      height="13"
                       viewBox="0 0 24 24"
                       fill="none"
-                      stroke="#c49c57"
+                      stroke="currentColor"
                       strokeWidth="2"
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     >
-                      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                      <circle cx="12" cy="9" r="2.5" />
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
                     </svg>
-                    <span
-                      className="text-[12px] sm:text-[12.5px] font-sans"
-                      style={{ fontFamily: "var(--font-geist-sans)" }}
-                    >
-                      {hotel.location}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Footer Metadata: Beds · Free cancellation · Rating */}
-                <div
-                  className="flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-[11.5px] text-[#736f69] border-t border-neutral-100 pt-3 font-sans"
-                  style={{ fontFamily: "var(--font-geist-sans)" }}
-                >
-                  <span>{hotel.beds}</span>
-                  <span className="text-neutral-300">•</span>
-                  <span>{hotel.cancellation}</span>
-                  <span className="text-neutral-300">•</span>
-                  <div className="flex items-center gap-1">
-                    <span className="text-[#f5a623] text-xs">★</span>
-                    <span className="font-medium text-[#161616]">
-                      {hotel.rating}
-                    </span>
-                    <span className="text-[#8c8882]">({hotel.reviews})</span>
-                  </div>
+                  </Link>
                 </div>
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Centered Bottom Carousel Controls: "1/6", progress line, "Next >" */}
+        <div
+          ref={navRef}
+          className="mt-12 sm:mt-14 flex items-center justify-center gap-5 sm:gap-7 select-none leading-none"
+        >
+          <span className="text-xs sm:text-sm font-medium tracking-wide text-[#111111]">
+            {currentSlide + 1}/{totalSlides}
+          </span>
+
+          <div
+            className="relative w-32 sm:w-44 md:w-52 h-[2px] bg-neutral-300/80 overflow-hidden cursor-pointer"
+            onClick={handleNext}
+            title="Click for next service"
+          >
+            <div
+              className="absolute left-0 top-0 h-full transition-all duration-500 ease-out"
+              style={{
+                width: `${progressPercent}%`,
+                backgroundColor: "#111111",
+              }}
+            />
+          </div>
+
+          <button
+            onClick={handleNext}
+            className="text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#111111] transition-colors flex items-center gap-1.5 group cursor-pointer"
+            aria-label="Next service"
+          >
+            <span>Next</span>
+            <span className="transition-transform duration-200 group-hover:translate-x-0.5">
+              &gt;
+            </span>
+          </button>
         </div>
       </div>
     </section>
