@@ -1,18 +1,25 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const HOTEL_MAP_QUERY =
+  "AB's Abode-A Boutique Hotel, Gandhi Chowk, Spring Rd, near 9 manzila Temple Library, The Mall Road, Mussoorie, Uttarakhand 248179";
+const GOOGLE_MAPS_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
+  HOTEL_MAP_QUERY
+)}&t=&z=16&ie=UTF8&iwloc=B&output=embed`;
+const GOOGLE_MAPS_DIRECT_URL = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  HOTEL_MAP_QUERY
+)}`;
 
 export default function LocationsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const leftColRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const mapWrapperRef = useRef<HTMLDivElement>(null);
-  const mapInnerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -56,7 +63,7 @@ export default function LocationsSection() {
         );
       }
 
-      // 3. Map Box Entrance & Parallax
+      // 3. Map Box Entrance
       gsap.fromTo(
         mapWrapperRef.current,
         { y: 50, opacity: 0, scale: 0.98 },
@@ -73,37 +80,28 @@ export default function LocationsSection() {
           },
         }
       );
-
-      if (mapInnerRef.current) {
-        gsap.to(mapInnerRef.current, {
-          yPercent: 4,
-          ease: "none",
-          scrollTrigger: {
-            trigger: mapWrapperRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 1.2,
-          },
-        });
-      }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={sectionRef} className="relative w-full overflow-hidden">
-      {/* Upper Area with Alabaster Cream Background */}
-      <div
-        className="pt-20 sm:pt-24 lg:pt-28 pb-16 sm:pb-20"
-        style={{ backgroundColor: "#f7f6f2" }}
-      >
-        <div className="max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12">
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="relative w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden"
+    >
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 lg:px-12">
+        {/* Framed Cream Card Box */}
+        <div
+          className="border border-[#dcd7ce] pt-12 sm:pt-16 lg:pt-20 px-6 sm:px-12 lg:px-20 pb-28 sm:pb-36 lg:pb-44"
+          style={{ backgroundColor: "#f7f6f2" }}
+        >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-start">
             {/* Left Column: Eyebrow, Heading, Subtitle */}
-            <div ref={leftColRef} className="md:col-span-6 lg:col-span-7">
+            <div ref={leftColRef} className="md:col-span-6 lg:col-span-6">
               <span
-                className="text-xs sm:text-[13px] font-medium tracking-wide uppercase mb-3 block"
+                className="text-xs sm:text-[13px] font-medium tracking-wide mb-3 block"
                 style={{
                   fontFamily: "var(--font-geist-sans)",
                   color: "#c0a26c",
@@ -116,24 +114,29 @@ export default function LocationsSection() {
                 className="text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#141414] tracking-tight leading-[1.15] mb-4 select-none"
                 style={{ fontFamily: "var(--font-geist-sans)" }}
               >
-                Our locations
+                Our location
               </h2>
 
               <p
                 className="text-xs sm:text-[13.5px] text-[#66635f] leading-relaxed max-w-md font-sans"
                 style={{ fontFamily: "var(--font-geist-sans)" }}
               >
-                Come visit our friendly team at one of our offices.
+                Visit AB&apos;s Abode – A Boutique Hotel right near Gandhi Chowk and The Mall Road in Mussoorie.
               </p>
             </div>
 
-            {/* Right Column: Two Office Locations */}
+            {/* Right Column: Hotel Address, Phone & Email */}
             <div
               ref={rightColRef}
-              className="md:col-span-6 lg:col-span-5 flex flex-col gap-6 sm:gap-7"
+              className="md:col-span-6 lg:col-span-6 flex flex-col gap-5 sm:gap-6"
             >
-              {/* Location 1: Downtown & Burj */}
-              <div className="flex items-start gap-4 group cursor-pointer">
+              {/* Location 1: AB's Abode Exact Address */}
+              <a
+                href={GOOGLE_MAPS_DIRECT_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-4 group cursor-pointer"
+              >
                 {/* Pin Badge */}
                 <div className="w-10 h-10 rounded-xl bg-[#ede6dc] flex items-center justify-center flex-shrink-0 text-[#c0a26c] transition-transform duration-300 group-hover:scale-110 shadow-sm">
                   <svg
@@ -156,20 +159,23 @@ export default function LocationsSection() {
                     className="text-[15px] sm:text-base font-bold text-[#161616] leading-snug group-hover:text-[#c0a26c] transition-colors"
                     style={{ fontFamily: "var(--font-geist-sans)" }}
                   >
-                    Downtown &amp; Burj
+                    AB&apos;s Abode – A Boutique Hotel
                   </h3>
                   <p
-                    className="text-xs sm:text-[12.5px] text-[#736f69] font-sans mt-0.5"
+                    className="text-xs sm:text-[12.5px] text-[#736f69] font-sans mt-0.5 leading-relaxed"
                     style={{ fontFamily: "var(--font-geist-sans)" }}
                   >
-                    20 min drive, Via Sheikh Zayed
+                    Gandhi Chowk, Spring Rd, near 9 Manzila Temple Library, The Mall Road, Mussoorie, Uttarakhand 248179
                   </p>
                 </div>
-              </div>
+              </a>
 
-              {/* Location 2: Airport (DXB) */}
-              <div className="flex items-start gap-4 group cursor-pointer">
-                {/* Pin Badge */}
+              {/* Contact 2: Phone */}
+              <a
+                href="tel:+919837010504"
+                className="flex items-start gap-4 group cursor-pointer"
+              >
+                {/* Phone Badge */}
                 <div className="w-10 h-10 rounded-xl bg-[#ede6dc] flex items-center justify-center flex-shrink-0 text-[#c0a26c] transition-transform duration-300 group-hover:scale-110 shadow-sm">
                   <svg
                     width="18"
@@ -181,8 +187,7 @@ export default function LocationsSection() {
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
-                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
-                    <circle cx="12" cy="9" r="2.5" />
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                 </div>
 
@@ -191,43 +196,71 @@ export default function LocationsSection() {
                     className="text-[15px] sm:text-base font-bold text-[#161616] leading-snug group-hover:text-[#c0a26c] transition-colors"
                     style={{ fontFamily: "var(--font-geist-sans)" }}
                   >
-                    Airport (DXB)
+                    Phone
                   </h3>
                   <p
                     className="text-xs sm:text-[12.5px] text-[#736f69] font-sans mt-0.5"
                     style={{ fontFamily: "var(--font-geist-sans)" }}
                   >
-                    25 min drive, Direct express route
+                    +91 9837010504
                   </p>
                 </div>
-              </div>
+              </a>
+
+              {/* Contact 3: Email */}
+              <a
+                href="mailto:bhami1820@gmail.com"
+                className="flex items-start gap-4 group cursor-pointer"
+              >
+                {/* Email Badge */}
+                <div className="w-10 h-10 rounded-xl bg-[#ede6dc] flex items-center justify-center flex-shrink-0 text-[#c0a26c] transition-transform duration-300 group-hover:scale-110 shadow-sm">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#c0a26c"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+
+                <div className="flex flex-col">
+                  <h3
+                    className="text-[15px] sm:text-base font-bold text-[#161616] leading-snug group-hover:text-[#c0a26c] transition-colors"
+                    style={{ fontFamily: "var(--font-geist-sans)" }}
+                  >
+                    Email
+                  </h3>
+                  <p
+                    className="text-xs sm:text-[12.5px] text-[#736f69] font-sans mt-0.5"
+                    style={{ fontFamily: "var(--font-geist-sans)" }}
+                  >
+                    bhami1820@gmail.com
+                  </p>
+                </div>
+              </a>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Lower Area with Map Container */}
-      <div className="bg-white pb-20 sm:pb-24 lg:pb-32 -mt-6 sm:-mt-8">
-        <div className="max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12">
-          {/* Map Card */}
-          <div
-            ref={mapWrapperRef}
-            className="relative w-full aspect-[772/328] min-h-[260px] sm:min-h-[320px] md:min-h-[380px] overflow-hidden bg-neutral-100 shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-neutral-200/80 group rounded-none"
-          >
-            <div
-              ref={mapInnerRef}
-              className="relative w-full h-full transition-transform duration-700 ease-out group-hover:scale-[1.01]"
-            >
-              <Image
-                src="/images/locations-map.jpg"
-                alt="Interactive location map showing Grand Millennium Hotel Dubai on Al Rabee'a 2 St"
-                fill
-                sizes="(max-width: 1240px) 100vw, 1200px"
-                priority
-                className="object-cover object-center"
-              />
-            </div>
-          </div>
+        {/* Inset Interactive Google Map overlapping the bottom border of the cream box */}
+        <div
+          ref={mapWrapperRef}
+          className="relative z-10 -mt-20 sm:-mt-28 lg:-mt-36 mx-4 sm:mx-12 lg:mx-20 h-[320px] sm:h-[380px] md:h-[420px] lg:h-[460px] overflow-hidden bg-white shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-neutral-200/80 rounded-none"
+        >
+          <iframe
+            title="AB's Abode - A Boutique Hotel, Mussoorie Google Map"
+            src={GOOGLE_MAPS_EMBED_URL}
+            className="w-full h-full border-0"
+            loading="lazy"
+            allowFullScreen
+            referrerPolicy="no-referrer-when-downgrade"
+          />
         </div>
       </div>
     </section>
