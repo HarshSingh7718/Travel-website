@@ -48,8 +48,9 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 
   /* Stayly brand colours */
-  --color-stayly-dark-green: #1c3a2a;
-  --color-stayly-teal: #2a7a5a;
+  --color-stayly-dark-green: #001f4c;
+  --color-stayly-teal: #001f4c;
+  --color-stayly-navy: #001f4c;
   --color-stayly-gold: #c9a84c;
   --color-stayly-gold-light: #d4b870;
 }

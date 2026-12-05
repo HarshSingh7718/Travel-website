@@ -18,28 +18,28 @@ interface RoomItem {
 
 const BACK_ROOMS: RoomItem[] = [
   {
-    id: "balcony",
-    title: "Lagoon View Room",
-    category: "Classic Collection",
-    src: "/images/suite-balcony.jpg",
+    id: "wardrobe-bath",
+    title: "En-Suite & Vanity",
+    category: "In-Room Comforts",
+    src: "/images/suite-room-4.jpg",
     aspectClass:
       "w-[85px] sm:w-[105px] md:w-[125px] h-[135px] sm:h-[165px] md:h-[190px] -translate-y-2",
     slotMarginClass: "mr-[245px] sm:mr-[345px] md:mr-[430px]",
   },
   {
-    id: "ornate",
-    title: "Imperial Palace Suite",
-    category: "Heritage Suites",
-    src: "/images/suite-ornate.jpg",
+    id: "valley-bay",
+    title: "Corner Valley Sitting Bay",
+    category: "Hillside Retreat",
+    src: "/images/suite-room-5.jpg",
     aspectClass:
       "w-[115px] sm:w-[145px] md:w-[175px] h-[115px] sm:h-[145px] md:h-[175px] translate-y-2",
     slotMarginClass: "mr-[210px] sm:mr-[285px] md:mr-[365px]",
   },
   {
-    id: "penthouse",
-    title: "Skyline Sunset Penthouse",
-    category: "Panoramic Suites",
-    src: "/images/suite-penthouse.jpg",
+    id: "garden-window",
+    title: "Serene Garden View",
+    category: "Classic Rooms",
+    src: "/images/suite-room-6.jpg",
     aspectClass:
       "w-[115px] sm:w-[145px] md:w-[175px] h-[115px] sm:h-[145px] md:h-[175px] -translate-y-1",
     slotMarginClass: "mr-[280px] sm:mr-[370px] md:mr-[490px]",
@@ -48,28 +48,28 @@ const BACK_ROOMS: RoomItem[] = [
 
 const FRONT_ROOMS: RoomItem[] = [
   {
-    id: "canopy",
-    title: "Royal Arabian Canopy Suite",
+    id: "luxury-king",
+    title: "AB's Signature Valley Suite",
     category: "Signature Collection",
-    src: "/images/suite-canopy.jpg",
+    src: "/images/suite-room-3.jpg",
     aspectClass:
       "w-[210px] sm:w-[270px] md:w-[325px] h-[265px] sm:h-[335px] md:h-[405px]",
     slotMarginClass: "mr-[150px] sm:mr-[210px] md:mr-[280px]",
   },
   {
-    id: "modern",
-    title: "Executive Minimalist Room",
-    category: "Contemporary Deluxe",
-    src: "/images/suite-modern.jpg",
+    id: "panoramic-window",
+    title: "Panoramic Mussoorie Lounge",
+    category: "Scenic Suites",
+    src: "/images/suite-room-2.jpg",
     aspectClass:
       "w-[175px] sm:w-[220px] md:w-[260px] h-[215px] sm:h-[270px] md:h-[320px]",
     slotMarginClass: "mr-[150px] sm:mr-[210px] md:mr-[280px]",
   },
   {
-    id: "lime",
-    title: "Presidential Garden Suite",
+    id: "executive-lounge",
+    title: "Deluxe King Bedroom & Lounge",
     category: "Premier Collection",
-    src: "/images/suite-lime.jpg",
+    src: "/images/suite-room-1.jpg",
     aspectClass:
       "w-[215px] sm:w-[275px] md:w-[335px] h-[265px] sm:h-[335px] md:h-[405px]",
     slotMarginClass: "mr-[150px] sm:mr-[210px] md:mr-[280px]",
@@ -228,7 +228,7 @@ export default function SuitesSection() {
     <section
       ref={sectionRef}
       className="relative w-full py-24 sm:py-28 lg:py-36 overflow-x-clip"
-      style={{ backgroundColor: "#172a26" }}
+      style={{ backgroundColor: "#001333" }}
     >
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header Block: Title & Subtitle */}
@@ -247,7 +247,7 @@ export default function SuitesSection() {
             className="text-[12px] sm:text-[13px] md:text-[13.5px] leading-[1.7] font-normal tracking-[0.015em] max-w-[620px] mx-auto"
             style={{
               fontFamily: "var(--font-geist-sans)",
-              color: "#c7d2c9",
+              color: "#c8d3e3",
             }}
           >
             TheLorax, Saudi Arab, spans 64 acres of lush gardens with luxurious

@@ -82,7 +82,7 @@ export default function SearchBar() {
         {/* Search Button */}
         <button
           className="flex items-center justify-center px-8 py-5 text-white text-sm font-bold tracking-widest uppercase transition-opacity hover:opacity-90 flex-shrink-0"
-          style={{ backgroundColor: "#2a7a5a" }}
+          style={{ backgroundColor: "#001f4c" }}
         >
           <Search className="w-5 h-5" />
         </button>

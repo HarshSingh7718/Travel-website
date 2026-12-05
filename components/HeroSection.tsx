@@ -4,9 +4,6 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -22,17 +19,17 @@ export default function HeroSection() {
       // Entrance timeline
       const tl = gsap.timeline({ delay: 0.3 });
 
-      // Background entrance
+      // Background entrance — fade in cleanly without zooming/cropping the building
       tl.fromTo(
         bgRef.current,
-        { scale: 1.1, opacity: 0 },
-        { scale: 1.05, opacity: 1, duration: 1.8, ease: "power2.out" }
+        { opacity: 0 },
+        { opacity: 1, duration: 1.2, ease: "power2.out" }
       )
         .fromTo(
           overlayRef.current,
           { opacity: 0 },
           { opacity: 1, duration: 1, ease: "power2.out" },
-          "-=1.5"
+          "-=1.0"
         )
         .fromTo(
           badgeRef.current,
@@ -65,18 +62,6 @@ export default function HeroSection() {
           },
           "-=0.3"
         );
-
-      // Parallax on scroll — background moves gently with scroll
-      gsap.to(bgRef.current, {
-        yPercent: 15,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -85,31 +70,31 @@ export default function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-screen min-h-[620px] flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full mt-[60px] h-[calc(100vh-60px)] min-h-[500px] flex flex-col items-center justify-center overflow-hidden bg-black"
     >
-      {/* Background Image */}
+      {/* Background Image — fits the full screen below the navbar */}
       <div
         ref={bgRef}
-        className="absolute inset-0 w-full h-full will-change-transform"
+        className="absolute inset-0 w-full h-full"
       >
         <Image
-          src="/images/hero-bg.jpg"
-          alt="Mountain landscape background"
+          src="/images/hero-hotel.jpg"
+          alt="AB's Abode - A Boutique Hotel exterior in Mussoorie"
           fill
           priority
           quality={95}
-          className="object-cover object-center"
+          className="object-cover md:object-fill object-center"
           sizes="100vw"
         />
       </div>
 
-      {/* Dark Overlay — high-end cinema gradient */}
+      {/* Neutral Dark Scrim Overlay for crisp text contrast */}
       <div
         ref={overlayRef}
-        className="absolute inset-0"
+        className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(12,28,18,0.72) 0%, rgba(10,22,14,0.55) 50%, rgba(6,16,10,0.72) 100%)",
+            "linear-gradient(to bottom, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.58) 50%, rgba(0,0,0,0.54) 100%)",
         }}
       />
 
@@ -130,7 +115,7 @@ export default function HeroSection() {
         {/* Upright Serif Headline */}
         <h1
           ref={headingRef}
-          className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-[58px] xl:text-[64px] leading-[1.12] font-serif font-normal tracking-[-0.015em] mb-5 select-none max-w-4xl"
+          className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-[58px] xl:text-[64px] leading-[1.12] font-serif font-normal tracking-[-0.015em] mb-5 select-none max-w-4xl drop-shadow-[0_2px_14px_rgba(0,0,0,0.75)]"
           style={{ fontFamily: "var(--font-playfair)" }}
         >
           Stay in Luxury with Stunning Valley Views at AB&apos;s Abode, Mussoorie
@@ -139,7 +124,7 @@ export default function HeroSection() {
         {/* Subtitle Description */}
         <p
           ref={subTextRef}
-          className="text-white/90 text-sm sm:text-base lg:text-[17px] leading-[1.65] max-w-2xl mb-9 font-normal select-none"
+          className="text-white text-sm sm:text-base lg:text-[17px] leading-[1.65] max-w-2xl mb-9 font-normal select-none drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]"
           style={{ fontFamily: "var(--font-geist-sans)" }}
         >
           Welcome to your perfect hill escape where comfort meets elegance in the heart of Mussoorie.
@@ -150,11 +135,11 @@ export default function HeroSection() {
           ref={ctaRef}
           className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4"
         >
-          {/* Left Teal Filled Button */}
+          {/* Left Navy Filled Button */}
           <Link
             href="/stays"
-            className="inline-flex items-center justify-center px-7 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-[13px] font-semibold tracking-wide rounded-[6px] text-white transition-all duration-300 hover:brightness-110 shadow-sm"
-            style={{ backgroundColor: "#42655e" }}
+            className="inline-flex items-center justify-center px-7 py-3 sm:px-8 sm:py-3.5 text-xs sm:text-[13px] font-semibold tracking-wide rounded-[6px] text-white transition-all duration-300 hover:brightness-125 shadow-sm"
+            style={{ backgroundColor: "#001f4c" }}
           >
             Find Your Stay
           </Link>

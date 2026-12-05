@@ -129,11 +129,11 @@ export default function EscapeSection() {
           {/* Left Column: Big Hotel Lounge Image (100% Flush, Zero White Space) */}
           <div
             ref={leftImageWrapperRef}
-            className="lg:col-span-7 relative w-full aspect-[1470/1070] overflow-hidden group shadow-sm"
+            className="lg:col-span-7 relative w-full aspect-[1024/680] overflow-hidden group shadow-sm"
           >
             <Image
-              src="/images/tables.png"
-              alt="Luxurious hotel lobby and lounge in Riyadh with illuminated circular dome ceiling and elegant armchairs"
+              src="/images/escape-valley-lounge.jpg"
+              alt="AB's Abode boutique hotel panoramic lounge in Mussoorie overlooking green Himalayan valley views with velvet chaise and brass chandelier"
               fill
               sizes="(max-width: 1024px) 100vw, 58vw"
               priority

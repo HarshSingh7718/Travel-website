@@ -62,7 +62,7 @@ export default function Navbar() {
     <nav
       ref={navRef}
       className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 lg:px-10 h-[60px]"
-      style={{ backgroundColor: "#1c3a2a" }}
+      style={{ backgroundColor: "#001f4c" }}
     >
       {/* Brand Logo & Name */}
       <div ref={logoRef} className="flex items-center flex-shrink-0">

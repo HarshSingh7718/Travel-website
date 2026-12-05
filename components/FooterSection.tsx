@@ -56,7 +56,7 @@ export default function FooterSection() {
     <footer
       ref={footerRef}
       className="relative w-full text-white overflow-hidden pt-20 sm:pt-24 lg:pt-28 pb-8"
-      style={{ backgroundColor: "#173d37" }}
+      style={{ backgroundColor: "#001f4c" }}
     >
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 lg:px-12">
         {/* Main Content Grid: Brand Column + 3 Link Columns */}
@@ -95,7 +95,7 @@ export default function FooterSection() {
 
             {/* Mission Copy */}
             <p
-              className="text-xs sm:text-[13px] text-[#b8c5be] leading-relaxed max-w-[340px] mb-8 font-normal"
+              className="text-xs sm:text-[13px] text-[#c8d3e3] leading-relaxed max-w-[340px] mb-8 font-normal"
               style={{ fontFamily: "var(--font-geist-sans)" }}
             >
               A curated sanctuary of exceptional architectural estates, boutique
@@ -117,7 +117,7 @@ export default function FooterSection() {
                   href="https://facebook.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#8ba29a] hover:text-white transition-colors duration-200"
+                  className="text-[#94a8c4] hover:text-white transition-colors duration-200"
                   aria-label="Facebook"
                 >
                   <svg
@@ -135,7 +135,7 @@ export default function FooterSection() {
                   href="https://twitter.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-8 h-8 rounded-full bg-[#e2f0ee] text-[#173d37] hover:bg-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-105"
+                  className="w-8 h-8 rounded-full bg-[#e6ecf5] text-[#001f4c] hover:bg-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-105"
                   aria-label="Twitter"
                 >
                   <svg
@@ -153,7 +153,7 @@ export default function FooterSection() {
                   href="https://youtube.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#8ba29a] hover:text-white transition-colors duration-200"
+                  className="text-[#94a8c4] hover:text-white transition-colors duration-200"
                   aria-label="YouTube"
                 >
                   <svg
@@ -171,7 +171,7 @@ export default function FooterSection() {
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#8ba29a] hover:text-white transition-colors duration-200"
+                  className="text-[#94a8c4] hover:text-white transition-colors duration-200"
                   aria-label="LinkedIn"
                 >
                   <svg
@@ -190,7 +190,7 @@ export default function FooterSection() {
                   href="https://instagram.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#8ba29a] hover:text-white transition-colors duration-200"
+                  className="text-[#94a8c4] hover:text-white transition-colors duration-200"
                   aria-label="Instagram"
                 >
                   <svg
@@ -230,7 +230,7 @@ export default function FooterSection() {
                   <li key={item}>
                     <Link
                       href={`/${item.toLowerCase()}`}
-                      className="text-[#b8c5be] hover:text-white text-xs sm:text-[13.5px] transition-colors duration-200"
+                      className="text-[#c8d3e3] hover:text-white text-xs sm:text-[13.5px] transition-colors duration-200"
                       style={{ fontFamily: "var(--font-geist-sans)" }}
                     >
                       {item}
@@ -253,7 +253,7 @@ export default function FooterSection() {
                   <li key={item}>
                     <Link
                       href={`/${item.toLowerCase()}`}
-                      className="text-[#b8c5be] hover:text-white text-xs sm:text-[13.5px] transition-colors duration-200"
+                      className="text-[#c8d3e3] hover:text-white text-xs sm:text-[13.5px] transition-colors duration-200"
                       style={{ fontFamily: "var(--font-geist-sans)" }}
                     >
                       {item}
@@ -281,7 +281,7 @@ export default function FooterSection() {
                   <li key={item.name}>
                     <Link
                       href={item.href}
-                      className="text-[#b8c5be] hover:text-white text-xs sm:text-[13.5px] transition-colors duration-200"
+                      className="text-[#c8d3e3] hover:text-white text-xs sm:text-[13.5px] transition-colors duration-200"
                       style={{ fontFamily: "var(--font-geist-sans)" }}
                     >
                       {item.name}
@@ -294,12 +294,12 @@ export default function FooterSection() {
         </div>
 
         {/* Bottom Bar Divider Line */}
-        <div className="w-full border-t border-[#8ba29a]/30" />
+        <div className="w-full border-t border-[#94a8c4]/30" />
 
         {/* Bottom Bar: Copyright & Legal Links */}
         <div
           ref={bottomBarRef}
-          className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] sm:text-xs text-[#8ba29a]"
+          className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] sm:text-xs text-[#94a8c4]"
           style={{ fontFamily: "var(--font-geist-sans)" }}
         >
           <p>© 2025 Stayly Inc. All rights reserved.</p>

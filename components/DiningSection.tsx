@@ -20,44 +20,50 @@ const DINING_SLIDES: DiningSlide[] = [
   {
     id: 1,
     titleLines: ["Elegance at", "the Heart", "of Dining"],
-    description: "Experience Arabian traditions, sharing joy with family and friends.",
-    image: "/images/dining-main.jpg",
-    alt: "Grand dining hall with crystal chandeliers, round tables with champagne linens and pink armchairs",
+    description:
+      "Warm timber lighting, glasshouse views, and heartfelt Mussoorie hospitality shared with family and friends.",
+    image: "/images/dining-1.jpg",
+    alt: "AB's Abode terrace lounge overlooking the warm illuminated glass dining pavilion",
   },
   {
     id: 2,
-    titleLines: ["Al-Diwan", "Royal Lounge", "& Fine Teas"],
-    description: "Savor artisanal authentic Middle Eastern pastries and rare signature Arabic blends.",
-    image: "/images/escape-lounge.jpg",
-    alt: "Luxury lounge with glowing ceiling dome and velvet seats",
+    titleLines: ["Artisanal", "Buffet &", "Fresh Fare"],
+    description:
+      "Handcrafted seasonal spreads, fresh orchard fruits, and gourmet selections curated daily by our kitchen.",
+    image: "/images/dining-2.jpg",
+    alt: "Illuminated onyx buffet counter with fresh fruits, artisan jars, and warm brass pendant lamps",
   },
   {
     id: 3,
-    titleLines: ["The Imperial", "Palace Banquets", "& Receptions"],
-    description: "Grand culinary celebrations crafted with royal heritage and flawless silver service.",
-    image: "/images/suite-ornate.jpg",
-    alt: "Imperial palace dining salon with gilded details",
+    titleLines: ["The Glass", "Pavilion", "& Evening Hall"],
+    description:
+      "Dine beneath glowing architectural beams surrounded by cool mountain breezes and serene twilight views.",
+    image: "/images/dining-3.jpg",
+    alt: "Evening dining pavilion with timber ceiling beams, warm recessed lighting, and plush lounge seating",
   },
   {
     id: 4,
-    titleLines: ["Panoramic", "Skyline Terrace", "Night Dining"],
-    description: "Al fresco evening gastronomy accompanied by breathtaking Riyadh sunset vistas.",
-    image: "/images/suite-penthouse.jpg",
-    alt: "Evening terrace with panoramic city views",
+    titleLines: ["Panoramic", "Valley Lounge", "& Tea Bay"],
+    description:
+      "Relax by floor-to-ceiling windows with freshly brewed Himalayan teas overlooking green Mussoorie hills.",
+    image: "/images/dining-4.jpg",
+    alt: "Corner sunlit sitting lounge with velvet chaise and panoramic Mussoorie mountain views",
   },
   {
     id: 5,
-    titleLines: ["Private Garden", "Pavilions", "& Cabanas"],
-    description: "Secluded candlelight dinners immersed in fragrant date palms and calming fountains.",
-    image: "/images/suite-canopy.jpg",
-    alt: "Canopy pavilion dining in secluded garden setting",
+    titleLines: ["Private Suite", "In-Room", "Dining"],
+    description:
+      "Enjoy unhurried breakfasts and warm evening meals served directly in the comfort of your boutique suite.",
+    image: "/images/dining-5.jpg",
+    alt: "Boutique king bedroom suite with warm wood finishes and soft bedside lighting",
   },
   {
     id: 6,
-    titleLines: ["The Sommelier", "& Tasting Atelier"],
-    description: "Intimate eight-course culinary pairings designed by award-winning resident culinary masters.",
-    image: "/images/suite-modern.jpg",
-    alt: "Modern tasting table with refined ambient lighting",
+    titleLines: ["Spacious", "Events &", "Gathering Hall"],
+    description:
+      "Clean, airy covered terrace and event concourse tailored for group retreats, welcomes, and celebrations.",
+    image: "/images/dining-6.jpg",
+    alt: "Spacious modern covered hotel terrace and event gathering hall",
   },
 ];
 
@@ -258,7 +264,7 @@ export default function DiningSection() {
           <div className="lg:col-span-7 lg:self-end">
             <div
               ref={imageWrapperRef}
-              className="relative w-full aspect-[498/304] overflow-hidden shadow-md group cursor-pointer"
+              className="relative w-full aspect-[4/3] overflow-hidden shadow-md group cursor-pointer"
               onClick={handleNext}
               title="Click to view next dining scene"
             >
