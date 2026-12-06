@@ -18,32 +18,32 @@ const BOUTIQUE_HOTELS: BoutiqueHotel[] = [
   {
     id: "natures-lap-experience",
     title: "Nature's Lap Hotel Experience",
-    image: "/images/service-1.jpg",
+    image: "/images/services-new-1.jpg",
   },
   {
     id: "hygienic-food-rooms",
     title: "Hygienic Food and Rooms",
-    image: "/images/service-2.jpg",
+    image: "/images/services-new-2.jpg",
   },
   {
     id: "corporate-conference-facilities",
     title: "Corporate and Conference Facilities",
-    image: "/images/service-3.jpg",
+    image: "/images/services-new-3.jpg",
   },
   {
-    id: "concierge-hospitality",
-    title: "24/7 Concierge & Warm Hospitality",
-    image: "/images/reception.png",
+    id: "artisanal-bakery-buffet",
+    title: "Artisanal Bakery & Fresh Buffet",
+    image: "/images/services-new-4.jpg",
   },
   {
-    id: "curated-dining",
-    title: "Signature Multi-Cuisine Dining",
-    image: "/images/dining-main.jpg",
+    id: "evening-valley-lounge",
+    title: "Twilight Valley View Lounge",
+    image: "/images/services-new-5.jpg",
   },
   {
-    id: "valley-lounge",
-    title: "Scenic Valley Lounges & Terraces",
-    image: "/images/tables.png",
+    id: "rooftop-terrace",
+    title: "Scenic Rooftop Terrace Dining",
+    image: "/images/services-new-6.jpg",
   },
 ];
 
