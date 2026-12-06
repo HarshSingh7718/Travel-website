@@ -231,7 +231,7 @@ export default function StaySection() {
             </div>
           </div>
 
-          {/* Center Column: High-Rise Hotel Tower Photo ("CROWN") */}
+          {/* Center Column: AB's Abode Exterior Photo */}
           <div className="flex items-stretch justify-center">
             <div
               ref={imageWrapperRef}
@@ -242,12 +242,12 @@ export default function StaySection() {
                 className="relative w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
               >
                 <Image
-                  src="/images/stay-crown-tower.jpg"
-                  alt="Crown luxury hotel tower with evening illuminated facade, palm trees, and swimming pool"
+                  src="/images/stay-hotel.jpg"
+                  alt="AB's Abode boutique hotel exterior in Mussoorie illuminated at dusk"
                   fill
                   sizes="(max-width: 1024px) 100vw, 390px"
                   priority
-                  className="object-cover object-center"
+                  className="object-cover object-[42%_center]"
                 />
               </div>
             </div>
