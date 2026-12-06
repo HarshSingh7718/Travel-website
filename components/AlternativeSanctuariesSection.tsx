@@ -130,6 +130,10 @@ export default function AlternativeSanctuariesSection() {
       return;
     }
 
+    if (cardsRef.current) {
+      cardsRef.current.scrollLeft = 0;
+    }
+
     const cards = cardsRef.current?.querySelectorAll(".hotel-card");
     if (cards && cards.length > 0) {
       gsap.fromTo(
@@ -219,15 +223,19 @@ export default function AlternativeSanctuariesSection() {
           </p>
         </div>
 
-        {/* 3 Service Cards Grid */}
+        {/* 3 Service Cards: Horizontal scroll on mobile, 3-col grid on desktop */}
         <div
           ref={cardsRef}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 items-stretch"
+          className="flex flex-nowrap overflow-x-auto snap-x snap-mandatory gap-4 pb-2 -mx-6 px-6 md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 items-stretch no-scrollbar"
+          style={{
+            scrollbarWidth: "none",
+            msOverflowStyle: "none",
+          }}
         >
           {visibleHotels.map((hotel) => (
             <div
               key={hotel.id}
-              className="hotel-card bg-white rounded-[22px] sm:rounded-[26px] p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-500 group"
+              className="hotel-card flex-shrink-0 w-[78vw] sm:w-[320px] md:w-auto snap-start bg-white rounded-[22px] sm:rounded-[26px] p-3.5 sm:p-4 flex flex-col justify-between shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.08)] transition-all duration-500 group"
             >
               {/* Image Container */}
               <div className="relative w-full aspect-[292/218] rounded-[18px] sm:rounded-[22px] overflow-hidden mb-4 select-none">
