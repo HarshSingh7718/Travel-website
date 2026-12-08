@@ -72,18 +72,27 @@ export default function HeroSection() {
       ref={sectionRef}
       className="relative w-full mt-[60px] h-[70vh] min-h-[420px] md:h-[calc(100vh-60px)] md:min-h-[500px] flex flex-col items-center justify-center overflow-hidden bg-black"
     >
-      {/* Background Image — fits the full screen below the navbar */}
+      {/* Background Image — mobile uses dedicated twilight facade, desktop uses full-fit view */}
       <div
         ref={bgRef}
         className="absolute inset-0 w-full h-full"
       >
+        <Image
+          src="/images/hero-hotel-mobile.jpg"
+          alt="AB's Abode - A Boutique Hotel twilight exterior in Mussoorie"
+          fill
+          priority
+          quality={95}
+          className="object-cover object-[36%_center] md:hidden"
+          sizes="100vw"
+        />
         <Image
           src="/images/hero-hotel.jpg"
           alt="AB's Abode - A Boutique Hotel exterior in Mussoorie"
           fill
           priority
           quality={95}
-          className="object-cover md:object-fill object-center"
+          className="hidden md:block object-fill object-center"
           sizes="100vw"
         />
       </div>
