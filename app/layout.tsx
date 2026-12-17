@@ -41,6 +41,9 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${cinzel.variable} h-full antialiased`}
     >
+      <head>
+        <meta name="apple-mobile-web-app-title" content="AB's Abode" />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
