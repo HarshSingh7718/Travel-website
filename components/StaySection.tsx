@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -231,23 +230,26 @@ export default function StaySection() {
             </div>
           </div>
 
-          {/* Center Column: AB's Abode Exterior Photo */}
-          <div className="flex items-stretch justify-center">
+          {/* Center Column: AB's Abode Showcase Video */}
+          <div className="flex items-center justify-center">
             <div
               ref={imageWrapperRef}
-              className="relative w-full max-w-[340px] sm:max-w-[375px] lg:max-w-none h-[410px] sm:h-[450px] lg:h-full lg:min-h-[530px] overflow-hidden shadow-md group"
+              className="relative w-full max-w-[340px] sm:max-w-[375px] lg:max-w-none h-[320px] sm:h-[360px] lg:h-[440px] overflow-hidden shadow-md bg-black"
             >
               <div
                 ref={imageInnerRef}
-                className="relative w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
+                className="relative w-full h-full"
               >
-                <Image
-                  src="/images/stay-hotel.jpg"
-                  alt="AB's Abode boutique hotel exterior in Mussoorie illuminated at dusk"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 390px"
-                  priority
-                  className="object-cover object-[42%_center]"
+                <video
+                  src="https://res.cloudinary.com/uiiygysu/video/upload/v1797410469/slowed-fast.mp4"
+                  poster="/images/stay-hotel.jpg"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  aria-label="AB's Abode Mussoorie boutique hotel showcase video"
+                  className="absolute inset-0 w-full h-full object-cover object-center"
                 />
               </div>
             </div>

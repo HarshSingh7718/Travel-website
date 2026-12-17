@@ -89,7 +89,7 @@ export default function Navbar() {
           <Link href="/" className="flex items-center gap-2.5 sm:gap-3 group">
             <div className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden flex-shrink-0 transition-transform duration-300 group-hover:scale-105 shadow-sm">
               <Image
-                src="/images/nav-logo.png"
+                src="/images/ab-logo.png"
                 alt="AB's Abode Logo"
                 fill
                 priority
@@ -212,7 +212,7 @@ export default function Navbar() {
               >
                 <div className="relative w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
                   <Image
-                    src="/images/nav-logo.png"
+                    src="/images/ab-logo.png"
                     alt="AB's Abode Logo"
                     fill
                     className="object-contain"

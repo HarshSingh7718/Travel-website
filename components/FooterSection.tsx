@@ -70,7 +70,7 @@ export default function FooterSection() {
             <div className="flex items-center gap-3 mb-6 select-none">
               <div className="relative w-11 h-11 rounded-full overflow-hidden flex-shrink-0 shadow-sm">
                 <Image
-                  src="/images/nav-logo.png"
+                  src="/images/ab-logo.png"
                   alt="AB's Abode Logo"
                   fill
                   sizes="44px"
